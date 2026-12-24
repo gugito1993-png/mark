@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+  <meta name="description" content="საქართველოს ისტორიის 200 ინტერაქტიული ტესტი. მოემზადე საქართველოს მოქალაქეობის მისაღები გამოცდისთვის.">
+  <title>საქართველოს ისტორია — ინტერაქტიული ტესტები</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="მთავარი გვერდი">
+      <span class="brand-mark" aria-hidden="true">ქ</span>
+      <span>საქართველოს ისტორია<small>ინტერაქტიული ტესტები</small></span>
+    </a>
+    <div class="topbar-note"><span class="live-dot"></span> 200 კითხვა · 7 პერიოდი</div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow"><span>მოემზადე გამოცდისთვის</span><span class="eyebrow-line"></span></div>
+      <h1>საქართველოს ისტორია,<br><em>ერთი კითხვა</em> ერთ ჯერზე.</h1>
+      <p>ივარჯიშე შენს ტემპში. სწორი პასუხი გამწვანდება, არასწორი კი გაწითლდება — და სწორი პასუხიც გამოჩნდება.</p>
+      <div class="stats">
+        <div><strong>200</strong><span>კითხვა</span></div>
+        <div><strong>7</strong><span>ისტორიული პერიოდი</span></div>
+        <div><strong>∞</strong><span>ცდის შესაძლებლობა</span></div>
+      </div>
+    </section>
+
+    <section class="quiz-shell" aria-label="ინტერაქტიული ტესტი">
+      <div class="quiz-toolbar">
+        <label class="period-select">
+          <span class="sr-only">აირჩიე ისტორიული პერიოდი</span>
+          <select id="period-filter" aria-label="ისტორიული პერიოდი"></select>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </label>
+        <button id="restart-button" class="text-button" type="button" title="ტესტის თავიდან დაწყება">
+          <span aria-hidden="true">↻</span> თავიდან
+        </button>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-label"><span id="question-count">კითხვა 1 / 200</span><span id="score-label">ქულა: 0</span></div>
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      </div>
+
+      <article id="question-card" class="question-card" aria-live="polite">
+        <div class="question-meta"><span id="period-label" class="period-tag"></span><span id="question-number" class="question-number"></span></div>
+        <h2 id="question-text"></h2>
+        <div id="options-list" class="options-list"></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div class="card-footer">
+          <span id="answered-label" class="answered-label">აირჩიე ერთი პასუხი</span>
+          <button id="next-button" class="next-button" type="button" disabled>შემდეგი კითხვა <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <div id="complete-card" class="complete-card" hidden>
+        <div class="complete-icon" aria-hidden="true">✓</div>
+        <p class="complete-kicker">ტესტი დასრულებულია</p>
+        <h2>ყოჩაღ, ბოლომდე მიხვედი!</h2>
+        <p id="final-score"></p>
+        <button id="again-button" class="next-button" type="button">ხელახლა დაწყება <span aria-hidden="true">↻</span></button>
+      </div>
+      <footer class="quiz-foot"><span>კითხვები აღებულია საქართველოს ისტორიის ტესტების 2024 წლის დოკუმენტიდან.</span><span>სწორ პასუხზე დაყრდნობით</span></footer>
+    </section>
+    <p class="page-note">შენი შედეგი მხოლოდ ამ სესიაში ინახება.</p>
+  </main>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
