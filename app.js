@@ -120,9 +120,7 @@
 
   function updateStatus() {
     const status = document.querySelector("#mode-status");
-    const allDetail = document.querySelector("#all-mode-detail");
     const selected = subjects[subject];
-    allDetail.textContent = `${selected.length} კითხვა · უვადო`;
     document.querySelector("#subject-count").textContent = selected.length;
     document.querySelector("#subject-count-label").textContent = "კითხვა";
     document.querySelector("#subject-period-count").textContent = subject === "history" ? "7" : "1";
@@ -264,6 +262,11 @@
 
   document.querySelectorAll(".subject-button").forEach(button => {
     button.addEventListener("click", () => {
+      mode = "all";
+      document.querySelectorAll(".mode-button").forEach(item => {
+        item.classList.remove("active");
+        item.setAttribute("aria-pressed", "false");
+      });
       subject = button.dataset.subject;
       document.querySelectorAll(".subject-button").forEach(item => {
         const active = item === button;
