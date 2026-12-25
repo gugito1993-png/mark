@@ -280,11 +280,16 @@
 
   const themeOptions = [...document.querySelectorAll(".theme-option")];
   function applyTheme(theme) {
-    const validTheme = ["paper", "slate", "sage"].includes(theme) ? theme : "paper";
+    const validTheme = ["ereader-light", "sepia", "ereader-dark", "eink"].includes(theme) ? theme : "ereader-light";
     document.documentElement.dataset.theme = validTheme;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      const themeColors = { paper: "#F4F1EA", slate: "#14181F", sage: "#EEF1EF" };
+      const themeColors = {
+        "ereader-light": "#F6F3EC",
+        sepia: "#EFE5D1",
+        "ereader-dark": "#181A1F",
+        eink: "#EAEAEA"
+      };
       themeMeta.setAttribute("content", themeColors[validTheme]);
     }
     themeOptions.forEach(option => {
@@ -292,7 +297,7 @@
       option.setAttribute("aria-pressed", String(active));
     });
   }
-  const savedTheme = window.localStorage.getItem("quiz-theme") || "paper";
+  const savedTheme = window.localStorage.getItem("quiz-theme") || "ereader-light";
   applyTheme(savedTheme);
   themeOptions.forEach(option => {
     option.addEventListener("click", () => {

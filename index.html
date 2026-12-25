@@ -6,20 +6,31 @@
   <script>
     (function () {
       var theme = localStorage.getItem("quiz-theme");
-      if (theme !== "slate" && theme !== "sage") theme = "paper";
+      var previousTheme = theme;
+      if (theme === "paper" || theme === "sage") {
+        theme = "ereader-light";
+      } else if (theme === "slate") {
+        theme = "ereader-dark";
+      } else if (theme === "bw") {
+        theme = "eink";
+      }
+      if (theme !== previousTheme) {
+        localStorage.setItem("quiz-theme", theme);
+      }
+      if (theme !== "ereader-light" && theme !== "sepia" && theme !== "ereader-dark" && theme !== "eink") theme = "ereader-light";
       document.documentElement.dataset.theme = theme;
     })();
   </script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="theme-color" content="#172b4d">
+  <meta name="theme-color" content="#F6F3EC">
   <meta name="description" content="მოემზადე მოქალაქეობის გამოცდისთვის 600 ინტერაქტიული კითხვით.">
   <title>მოემზადე მოქალაქეობის გამოცდისთვის</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261226-2">
+  <link rel="stylesheet" href="style.css?v=20261226-4">
 </head>
 <body>
   <header class="topbar">
@@ -29,9 +40,10 @@
     </a>
     <div class="topbar-actions">
       <div class="theme-switcher" role="group" aria-label="გვერდის ფერის რეჟიმი">
-        <button class="theme-option" type="button" data-theme-option="paper" aria-label="თბილი ქაღალდის თემა" aria-pressed="true">ქაღალდი</button>
-        <button class="theme-option" type="button" data-theme-option="slate" aria-label="ჩრდილოური ფიქალის თემა" aria-pressed="false">ფიქალი</button>
-        <button class="theme-option" type="button" data-theme-option="sage" aria-label="სალბი და ნაცრისფერი თემა" aria-pressed="false">სალბი</button>
+        <button class="theme-option" type="button" data-theme-option="ereader-light" aria-label="ქაღალდი — ელექტრონული წიგნის ნათელი თემა" aria-pressed="true">ქაღალდი</button>
+        <button class="theme-option" type="button" data-theme-option="sepia" aria-label="სეპიას თემა" aria-pressed="false">სეპია</button>
+        <button class="theme-option" type="button" data-theme-option="ereader-dark" aria-label="ღამის წიგნის თემა" aria-pressed="false">ღამის წიგნი</button>
+        <button class="theme-option" type="button" data-theme-option="eink" aria-label="E-Ink შავ-თეთრი თემა" aria-pressed="false">E-Ink</button>
       </div>
       <div class="topbar-note"><span class="live-dot"></span><span id="mode-status">200 კითხვა · 7 პერიოდი</span></div>
     </div>
@@ -126,9 +138,9 @@
     </section>
   </main>
   <footer class="from-badge">From გუგიტო )) მა ბოი</footer>
-  <script src="questions.js?v=20261226-2"></script>
-  <script src="law.js?v=20261226-2"></script>
-  <script src="language.js?v=20261226-2"></script>
-  <script src="app.js?v=20261226-2"></script>
+  <script src="questions.js?v=20261226-4"></script>
+  <script src="law.js?v=20261226-4"></script>
+  <script src="language.js?v=20261226-4"></script>
+  <script src="app.js?v=20261226-4"></script>
 </body>
 </html>
