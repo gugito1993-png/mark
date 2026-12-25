@@ -92,6 +92,13 @@ button:focus-visible, select:focus-visible { outline: 3px solid #aebcf4; outline
 .mode-title { font-size: 13px; font-weight: 800; }
 .mode-detail { color: var(--muted); font-size: 10px; }
 .mode-button.active .mode-detail { color: var(--blue); }
+.subject-cta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+.subject-button { min-height: 58px; display: grid; align-content: center; gap: 3px; padding: 9px 12px; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+.subject-button:hover { border-color: #9aabed; transform: translateY(-1px); }
+.subject-button.active { border-color: var(--blue); background: #edf1ff; box-shadow: 0 0 0 2px rgba(49, 86, 211, .09); }
+.subject-name { font-size: 11px; font-weight: 800; line-height: 1.25; }
+.subject-detail { color: var(--muted); font-size: 9px; }
+.subject-button.active .subject-detail { color: var(--blue); }
 .from-badge { position: fixed; left: 18px; bottom: 14px; z-index: 10; color: var(--muted); font-size: 11px; opacity: .85; }
 
 body.dark {
@@ -117,6 +124,8 @@ body.dark .theme-button,
 body.dark .mode-button { background: var(--paper); }
 body.dark .mode-button.active { background: #263766; border-color: #8da4ff; box-shadow: 0 0 0 2px rgba(122, 153, 255, .12); }
 body.dark .mode-button.active .mode-detail { color: #b9c6ff; }
+body.dark .subject-button.active { background: #263766; border-color: #8da4ff; box-shadow: 0 0 0 2px rgba(122, 153, 255, .12); }
+body.dark .subject-button.active .subject-detail { color: #b9c6ff; }
 body.dark .topbar { border-bottom-color: var(--line); }
 body.dark .quiz-shell,
 body.dark .question-card,
@@ -149,6 +158,8 @@ body.dark .feedback.is-incorrect { background: var(--red-bg); color: #ffc0c7; }
   .quiz-foot { font-size: 8px; }
   .mode-cta { width: 100%; margin-top: 18px; }
   .mode-button { min-width: 0; flex: 1; padding: 11px 12px; }
+  .subject-cta { grid-template-columns: 1fr; }
+  .subject-button { min-height: 52px; }
   .from-badge { left: 12px; bottom: 20px; max-width: 180px; font-size: 9px; }
   .toolbar-actions { gap: 6px; }
   .exam-timer { min-width: 48px; font-size: 11px; }

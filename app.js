@@ -1,6 +1,6 @@
 (() => {
   const letters = ["ა", "ბ", "გ", "დ"];
-  const sections = [
+  const historySections = [
     { title: "უძველესი დროიდან IV საუკუნემდე", from: 1, to: 24 },
     { title: "IV–X საუკუნეები", from: 25, to: 64 },
     { title: "XI–XV საუკუნეები", from: 65, to: 117 },
@@ -9,22 +9,66 @@
     { title: "1900–1921 წლები", from: 167, to: 179 },
     { title: "1921 წლიდან", from: 180, to: 200 }
   ];
-  const questions = window.QUIZ_ROWS.trim().split("\n").map((row, index) => {
+
+  const historyQuestions = window.QUIZ_ROWS.trim().split("\n").map((row, index) => {
     const [question, ...parts] = row.split("|");
     const correct = parts.pop();
-    return { id: index + 1, question, options: parts, correct: letters.indexOf(correct), section: sections.find(section => index + 1 >= section.from && index + 1 <= section.to) };
+    return {
+      id: index + 1,
+      subject: "history",
+      subjectTitle: "ისტორია",
+      question,
+      options: parts,
+      correct: letters.indexOf(correct),
+      section: historySections.find(section => index + 1 >= section.from && index + 1 <= section.to)
+    };
   });
+
+  const lawQuestions = window.LAW_ROWS.trim().split("\n").map((row, index) => {
+    const [id, question, ...parts] = row.split("|");
+    const correct = parts.pop();
+    return {
+      id: Number(id) || index + 1,
+      subject: "law",
+      subjectTitle: "სამართლის ძირითადი საფუძვლები",
+      question,
+      options: parts,
+      correct: Number(correct),
+      section: { title: "სამართლის ძირითადი საფუძვლები", from: 1, to: 200 }
+    };
+  });
+
+  const languageQuestions = window.LANGUAGE_ROWS.trim().split("\n").map((row, index) => {
+    const [question, ...parts] = row.split("|");
+    const correct = parts.pop();
+    return {
+      id: index + 1,
+      subject: "language",
+      subjectTitle: "ქართული ენა",
+      question,
+      options: parts,
+      correct: Number(correct),
+      section: { title: "ქართული ენა", from: 1, to: 200 }
+    };
+  });
+
+  const subjects = {
+    history: historyQuestions,
+    law: lawQuestions,
+    language: languageQuestions
+  };
 
   const periodFilter = document.querySelector("#period-filter");
   const questionCard = document.querySelector("#question-card");
   const completeCard = document.querySelector("#complete-card");
   const optionsList = document.querySelector("#options-list");
   const nextButton = document.querySelector("#next-button");
-  let activeQuestions = questions;
+  let activeQuestions = historyQuestions;
   let position = 0;
   let score = 0;
   let answered = false;
   let mode = "all";
+  let subject = "history";
   let examTimerId = null;
   let examSeconds = 30 * 60;
 
@@ -65,24 +109,38 @@
   const optionLabel = (index, text) => `${letters[index]}) ${text}`;
 
   function populatePeriods() {
-    periodFilter.innerHTML = `<option value="all">ყველა პერიოდი · 200 კითხვა</option>` +
-      sections.map(section => `<option value="${section.from}">${section.title} · ${section.to - section.from + 1} კითხვა</option>`).join("");
+    if (subject === "history") {
+      periodFilter.innerHTML = `<option value="all">ყველა პერიოდი · 200 კითხვა</option>` +
+        historySections.map(section => `<option value="${section.from}">${section.title} · ${section.to - section.from + 1} კითხვა</option>`).join("");
+    } else {
+      const title = subject === "law" ? "სამართლის ძირითადი საფუძვლები" : "ქართული ენა";
+      periodFilter.innerHTML = `<option value="all">${title} · 200 კითხვა</option>`;
+    }
   }
 
-  function updateModeStatus() {
+  function updateStatus() {
     const status = document.querySelector("#mode-status");
     const allDetail = document.querySelector("#all-mode-detail");
-    allDetail.textContent = `${questions.length} კითხვა · უვადო`;
+    const selected = subjects[subject];
+    allDetail.textContent = `${selected.length} კითხვა · უვადო`;
+    document.querySelector("#subject-count").textContent = selected.length;
+    document.querySelector("#subject-count-label").textContent = "კითხვა";
+    document.querySelector("#subject-period-count").textContent = subject === "history" ? "7" : "1";
+    document.querySelector("#subject-period-label").textContent = subject === "history" ? "ისტორიული პერიოდი" : "სასწავლო საკითხი";
     if (mode === "exam") {
       status.textContent = "გამოცდა · 30 კითხვა · 30 წთ";
-    } else {
+    } else if (subject === "history") {
       const sectionStart = periodFilter.value;
       if (sectionStart === "all") {
-        status.textContent = `${questions.length} კითხვა · 7 პერიოდი`;
+        status.textContent = "ისტორია · 200 კითხვა";
       } else {
-        const section = sections.find(item => item.from === Number(sectionStart));
-        status.textContent = section ? section.title : "ყველა კითხვა";
+        const section = historySections.find(item => item.from === Number(sectionStart));
+        status.textContent = section ? `ისტორია · ${section.title}` : "ისტორია";
       }
+    } else {
+      status.textContent = subject === "law"
+        ? "სამართლის ძირითადი საფუძვლები · 200 კითხვა"
+        : "ქართული ენა · 200 კითხვა";
     }
   }
 
@@ -98,7 +156,7 @@
     document.querySelector("#question-count").textContent = `კითხვა ${position + 1} / ${activeQuestions.length}`;
     document.querySelector("#score-label").textContent = `ქულა: ${score}`;
     document.querySelector("#progress-bar").style.width = `${(position / activeQuestions.length) * 100}%`;
-    document.querySelector("#period-label").textContent = current.section.title;
+    document.querySelector("#period-label").textContent = current.subjectTitle;
     document.querySelector("#question-number").textContent = `№ ${current.id}`;
     document.querySelector("#question-text").textContent = current.question;
     document.querySelector("#answered-label").textContent = "აირჩიე ერთი პასუხი";
@@ -106,7 +164,9 @@
     feedback.className = "feedback";
     feedback.textContent = "";
     nextButton.disabled = true;
-    nextButton.innerHTML = position === activeQuestions.length - 1 ? `შედეგის ნახვა <span aria-hidden="true">→</span>` : `შემდეგი კითხვა <span aria-hidden="true">→</span>`;
+    nextButton.innerHTML = position === activeQuestions.length - 1
+      ? `შედეგის ნახვა <span aria-hidden="true">→</span>`
+      : `შემდეგი კითხვა <span aria-hidden="true">→</span>`;
     optionsList.innerHTML = "";
     current.options.forEach((text, index) => {
       const option = document.createElement("button");
@@ -164,25 +224,32 @@
 
   function restart() {
     stopExamTimer();
-    const sectionStart = periodFilter.value;
     if (mode === "exam") {
-      activeQuestions = shuffle(questions).slice(0, 30);
+      activeQuestions = [
+        ...shuffle(historyQuestions).slice(0, 10),
+        ...shuffle(lawQuestions).slice(0, 10),
+        ...shuffle(languageQuestions).slice(0, 10)
+      ];
       periodFilter.disabled = true;
       startExamTimer();
     } else {
-      activeQuestions = sectionStart === "all" ? questions : questions.filter(question => question.section.from === Number(sectionStart));
+      const sectionStart = periodFilter.value;
+      activeQuestions = subject === "history" && sectionStart !== "all"
+        ? historyQuestions.filter(question => question.section.from === Number(sectionStart))
+        : subjects[subject];
       periodFilter.disabled = false;
       document.querySelector("#exam-timer").hidden = true;
     }
-    updateModeStatus();
     position = 0;
     score = 0;
+    updateStatus();
     renderQuestion();
   }
 
   periodFilter.addEventListener("change", restart);
   document.querySelector("#restart-button").addEventListener("click", restart);
   document.querySelector("#again-button").addEventListener("click", restart);
+
   document.querySelectorAll(".mode-button").forEach(button => {
     button.addEventListener("click", () => {
       mode = button.dataset.mode;
@@ -191,6 +258,19 @@
         item.classList.toggle("active", active);
         item.setAttribute("aria-pressed", String(active));
       });
+      restart();
+    });
+  });
+
+  document.querySelectorAll(".subject-button").forEach(button => {
+    button.addEventListener("click", () => {
+      subject = button.dataset.subject;
+      document.querySelectorAll(".subject-button").forEach(item => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      populatePeriods();
       restart();
     });
   });
@@ -207,6 +287,7 @@
     themeButton.setAttribute("aria-label", dark ? "მზის რეჟიმის ჩართვა" : "ღამის რეჟიმის ჩართვა");
     window.localStorage.setItem("quiz-theme", dark ? "dark" : "light");
   });
+
   nextButton.addEventListener("click", () => {
     if (!answered) return;
     position++;
@@ -214,6 +295,6 @@
   });
 
   populatePeriods();
-  updateModeStatus();
+  updateStatus();
   renderQuestion();
 })();

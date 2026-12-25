@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=e668d50">
+  <link rel="stylesheet" href="style.css?v=20261225-3">
 </head>
 <body>
   <header class="topbar">
@@ -43,9 +43,23 @@
           <span class="mode-detail">30 კითხვა · 30 წთ</span>
         </button>
       </div>
+      <div class="subject-cta" role="group" aria-label="სასწავლო საკითხი">
+        <button class="subject-button active" type="button" data-subject="history" aria-pressed="true">
+          <span class="subject-name">ისტორია</span>
+          <span class="subject-detail">200 კითხვა</span>
+        </button>
+        <button class="subject-button" type="button" data-subject="law" aria-pressed="false">
+          <span class="subject-name">სამართლის ძირითადი საფუძვლები</span>
+          <span class="subject-detail">200 კითხვა</span>
+        </button>
+        <button class="subject-button" type="button" data-subject="language" aria-pressed="false">
+          <span class="subject-name">ქართული ენა</span>
+          <span class="subject-detail">200 კითხვა</span>
+        </button>
+      </div>
       <div class="stats">
-        <div><strong>200</strong><span>კითხვა</span></div>
-        <div><strong>7</strong><span>ისტორიული პერიოდი</span></div>
+        <div><strong id="subject-count">200</strong><span id="subject-count-label">კითხვა</span></div>
+        <div><strong id="subject-period-count">7</strong><span id="subject-period-label">ისტორიული პერიოდი</span></div>
         <div><strong>∞</strong><span>ცდის შესაძლებლობა</span></div>
       </div>
     </section>
@@ -92,7 +106,9 @@
     <p class="page-note">შენი შედეგი მხოლოდ ამ სესიაში ინახება.</p>
   </main>
   <footer class="from-badge">From გუგიტო )) მა ბოი</footer>
-  <script src="questions.js?v=e668d50"></script>
-  <script src="app.js?v=e668d50"></script>
+  <script src="questions.js?v=20261225-3"></script>
+  <script src="law.js?v=20261225-3"></script>
+  <script src="language.js?v=20261225-3"></script>
+  <script src="app.js?v=20261225-3"></script>
 </body>
 </html>
