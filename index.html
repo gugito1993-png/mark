@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var theme = localStorage.getItem("quiz-theme");
+      if (theme !== "slate" && theme !== "sage") theme = "paper";
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -12,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261226-1">
+  <link rel="stylesheet" href="style.css?v=20261226-2">
 </head>
 <body>
   <header class="topbar">
@@ -21,9 +28,11 @@
       <span>მოქალაქეობის გამოცდისთვის<small>ინტერაქტიული ტესტები</small></span>
     </a>
     <div class="topbar-actions">
-      <button id="theme-button" class="theme-button" type="button" aria-label="ღამის რეჟიმის ჩართვა" title="ღამის რეჟიმი">
-        <span class="theme-icon" aria-hidden="true">☾</span>
-      </button>
+      <div class="theme-switcher" role="group" aria-label="გვერდის ფერის რეჟიმი">
+        <button class="theme-option" type="button" data-theme-option="paper" aria-label="თბილი ქაღალდის თემა" aria-pressed="true">ქაღალდი</button>
+        <button class="theme-option" type="button" data-theme-option="slate" aria-label="ჩრდილოური ფიქალის თემა" aria-pressed="false">ფიქალი</button>
+        <button class="theme-option" type="button" data-theme-option="sage" aria-label="სალბი და ნაცრისფერი თემა" aria-pressed="false">სალბი</button>
+      </div>
       <div class="topbar-note"><span class="live-dot"></span><span id="mode-status">200 კითხვა · 7 პერიოდი</span></div>
     </div>
   </header>
@@ -117,9 +126,9 @@
     </section>
   </main>
   <footer class="from-badge">From გუგიტო )) მა ბოი</footer>
-  <script src="questions.js?v=20261226-1"></script>
-  <script src="law.js?v=20261226-1"></script>
-  <script src="language.js?v=20261226-1"></script>
-  <script src="app.js?v=20261226-1"></script>
+  <script src="questions.js?v=20261226-2"></script>
+  <script src="law.js?v=20261226-2"></script>
+  <script src="language.js?v=20261226-2"></script>
+  <script src="app.js?v=20261226-2"></script>
 </body>
 </html>

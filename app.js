@@ -278,17 +278,28 @@
     });
   });
 
-  const themeButton = document.querySelector("#theme-button");
-  const savedTheme = window.localStorage.getItem("quiz-theme");
-  if (savedTheme === "dark") {
-    document.body.classList.add("dark");
-    themeButton.querySelector(".theme-icon").textContent = "☀";
+  const themeOptions = [...document.querySelectorAll(".theme-option")];
+  function applyTheme(theme) {
+    const validTheme = ["paper", "slate", "sage"].includes(theme) ? theme : "paper";
+    document.documentElement.dataset.theme = validTheme;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      const themeColors = { paper: "#F4F1EA", slate: "#14181F", sage: "#EEF1EF" };
+      themeMeta.setAttribute("content", themeColors[validTheme]);
+    }
+    themeOptions.forEach(option => {
+      const active = option.dataset.themeOption === validTheme;
+      option.setAttribute("aria-pressed", String(active));
+    });
   }
-  themeButton.addEventListener("click", () => {
-    const dark = document.body.classList.toggle("dark");
-    themeButton.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
-    themeButton.setAttribute("aria-label", dark ? "მზის რეჟიმის ჩართვა" : "ღამის რეჟიმის ჩართვა");
-    window.localStorage.setItem("quiz-theme", dark ? "dark" : "light");
+  const savedTheme = window.localStorage.getItem("quiz-theme") || "paper";
+  applyTheme(savedTheme);
+  themeOptions.forEach(option => {
+    option.addEventListener("click", () => {
+      const theme = option.dataset.themeOption;
+      window.localStorage.setItem("quiz-theme", theme);
+      applyTheme(theme);
+    });
   });
 
   const surpriseButton = document.querySelector("#surprise-button");
