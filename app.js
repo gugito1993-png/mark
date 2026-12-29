@@ -307,17 +307,6 @@
     });
   });
 
-  const surpriseButton = document.querySelector("#surprise-button");
-  const surpriseContent = document.querySelector("#surprise-content");
-  surpriseButton.addEventListener("click", () => {
-    const opened = surpriseButton.getAttribute("aria-expanded") === "true";
-    surpriseButton.setAttribute("aria-expanded", String(!opened));
-    surpriseButton.classList.toggle("opened", !opened);
-    surpriseContent.hidden = opened;
-    surpriseButton.querySelector(".gift-label").textContent = opened ? "გააღე სიურპრიზი" : "სიურპრიზი გაიხსნა";
-    if (!opened) surpriseContent.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
-
   nextButton.addEventListener("click", () => {
     if (!answered) return;
     position++;
